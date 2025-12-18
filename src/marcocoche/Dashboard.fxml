@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<?import barraprogreso.BarraProgreso?>
+<?import checkbutton.CheckButton?>
+
+<VBox fx:id="root" alignment="TOP_CENTER" spacing="20.0"
+      style="-fx-background-color: #2b2b2b;"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="marcocoche.DashboardController">
+
+    <fx:define>
+        <ToggleGroup fx:id="modeGroup" />
+    </fx:define>
+
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+
+    <Label text="🏎️ DASHBOARD V12" style="-fx-text-fill: white;">
+        <font>
+            <Font name="Verdana Bold" size="24.0" />
+        </font>
+    </Label>
+
+    <Separator />
+
+    <Label text="Modo de Conducción:" style="-fx-text-fill: white;" />
+
+    <HBox alignment="CENTER" spacing="15.0">
+        <RadioButton fx:id="rbEco" text="Eco" toggleGroup="$modeGroup"
+                     style="-fx-text-fill: lightgreen;" />
+        <RadioButton fx:id="rbComfort" text="Confort" toggleGroup="$modeGroup"
+                     selected="true" style="-fx-text-fill: lightblue;" />
+        <RadioButton fx:id="rbSport" text="Sport+" toggleGroup="$modeGroup"
+                     style="-fx-text-fill: #ff6666;" />
+    </HBox>
+
+    <ToggleButton fx:id="engineToggle"
+                  onAction="#handleEngineToggle"
+                  prefHeight="40.0"
+                  prefWidth="150.0"
+                  text="ENGINE START"
+                  style="-fx-base: #555555; -fx-text-fill: white; -fx-font-weight: bold;" />
+
+
+    <CheckButton fx:id="seatBeltCheck"
+              text="Cinturón de seguridad abrochado"
+              style="-fx-text-fill: white; -fx-font-size: 14px;" />
+
+    <Separator />
+
+    <Label fx:id="statusLabel"
+           text="Estado: Vehículo Detenido"
+           style="-fx-text-fill: #cccccc;" />
+
+    <Label fx:id="speedLabel" text="0 km/h" style="-fx-text-fill: #00ff00;">
+        <font>
+            <Font name="Consolas Bold" size="30.0" />
+        </font>
+    </Label>
+
+    <BarraProgreso fx:id="speedometer" prefWidth="350"/>
+
+    <Button fx:id="pedalButton"
+            onAction="#handlePedal"
+            prefHeight="50.0"
+            prefWidth="200.0"
+            text="PISAR ACELERADOR"
+            disable="true"
+            style="-fx-base: #e6b800; -fx-font-weight: bold; -fx-font-size: 14px;" />
+
+</VBox>
